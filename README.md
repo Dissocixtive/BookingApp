@@ -1,50 +1,124 @@
-# Welcome to your Expo app 👋
+# 🚀 Запуск BookingApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Запуск сервера (Backend)
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Перейдите в папку backend:
 
 ```bash
-npm run reset-project
+cd backend
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Активируйте виртуальное окружение:
 
-## Learn more
+### Windows
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+venv\Scripts\activate
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Запустите сервер:
 
-## Join the community
+```bash
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
 
-Join our community of developers creating universal apps.
+После запуска сервер будет доступен по адресу:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+http://ВАШ_IP:8000
+```
+
+Проверить работу сервера можно через:
+
+```text
+http://ВАШ_IP:8000/docs
+```
+
+---
+
+## Настройка IP адреса
+
+Узнайте IP адрес компьютера:
+
+```bash
+ipconfig
+```
+
+Найдите строку:
+
+```text
+IPv4 Address . . . . . . . . . . : X.X.X.X
+```
+
+Откройте файл:
+
+```text
+src/api/bookingApi.js
+```
+
+Укажите свой IP адрес:
+
+```javascript
+const API_URL = "ВАШ_IP:8000";
+```
+
+---
+
+## Запуск приложения (Frontend)
+
+Откройте терминал в корне проекта:
+
+```bash
+npm install
+```
+
+Запустите приложение:
+
+```bash
+npx expo start
+```
+
+При необходимости очистить кеш:
+
+```bash
+npx expo start --clear
+```
+
+---
+
+## Запуск на телефоне
+
+1. Установите приложение **Expo Go**.
+2. Подключите телефон и компьютер к одной Wi-Fi сети.
+3. Запустите Frontend командой:
+
+```bash
+npx expo start
+```
+
+4. Отсканируйте QR-код через Expo Go.
+5. Дождитесь загрузки приложения.
+
+---
+
+## Полный порядок запуска
+
+### Терминал №1
+
+```bash
+cd backend
+
+venv\Scripts\activate
+
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Терминал №2
+
+```bash
+npm install
+
+npx expo start
+```
+
+После запуска откройте приложение через Expo Go и начните работу.
