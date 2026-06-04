@@ -1,0 +1,5 @@
+users = {}
+
+bookings = []
+
+next_booking_id = 1
