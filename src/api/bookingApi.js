@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://ВАШ_IP:8000";
+const API_URL = "https://bookingapp-production-8c6c.up.railway.app";
 
 export const login = async (email, password) => {
   const res = await axios.post(`${API_URL}/login`, {

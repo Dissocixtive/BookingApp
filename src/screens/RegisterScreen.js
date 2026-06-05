@@ -1,12 +1,12 @@
 import { useState } from "react";
 
 import {
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
 } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -57,8 +57,13 @@ export default function RegisterScreen({ navigation }) {
       Alert.alert("Успешно", "Аккаунт создан");
 
       navigation.replace("Login");
-    } catch {
-      Alert.alert("Ошибка", "Ошибка сервера");
+    } catch (error) {
+      console.log(error?.response?.data);
+
+      Alert.alert(
+        "Ошибка",
+        JSON.stringify(error?.response?.data || error.message),
+      );
     }
   };
 
